@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" role="img" aria-label="Portrait placeholder">
+  <defs>
+    <linearGradient id="espresso-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#3A3029" />
+      <stop offset="100%" stop-color="#211C19" />
+    </linearGradient>
+    <radialGradient id="copper-glow" cx="50%" cy="34%" r="55%">
+      <stop offset="0%" stop-color="#D98245" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#D98245" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect width="400" height="500" fill="url(#espresso-bg)" />
+  <rect width="400" height="500" fill="url(#copper-glow)" />
+  <circle cx="200" cy="182" r="70" fill="#D98245" fill-opacity="0.34" />
+  <path d="M68 475 C68 355 125 292 200 292 C275 292 332 355 332 475 Z" fill="#D98245" fill-opacity="0.34" />
+</svg>

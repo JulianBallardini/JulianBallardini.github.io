@@ -1,0 +1,160 @@
+@import "tailwindcss";
+
+:root {
+  --bg-espresso: #171311;
+  --surface-walnut: #211c19;
+  --surface-soft: #28221e;
+  --border-stone: #362e29;
+  --border-stone-hover: #4e423b;
+  --ink-parchment: #f4ede3;
+  --ink-sand: #c2b7aa;
+  --ink-muted: #9c9083;
+  --accent-copper: #d98245;
+  --accent-copper-deep: #b45f29;
+  --status-sage: #7ca982;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  body {
+    background-color: var(--bg-espresso);
+    background-image:
+      radial-gradient(ellipse 65% 38% at 50% 0%, rgba(217, 130, 69, 0.16), transparent),
+      radial-gradient(circle at 85% 65%, rgba(124, 169, 130, 0.06), transparent 42%);
+    color: var(--ink-parchment);
+    font-family: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+  }
+}
+
+.font-display {
+  font-family: var(--font-fraunces), Georgia, serif;
+  letter-spacing: -0.02em;
+}
+
+.font-code {
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.filmstrip-scroll {
+  scrollbar-color: var(--accent-copper) var(--surface-walnut);
+  scrollbar-width: thin;
+}
+
+.filmstrip-scroll::-webkit-scrollbar {
+  height: 7px;
+}
+
+.filmstrip-scroll::-webkit-scrollbar-track {
+  background: var(--surface-walnut);
+  border-radius: 999px;
+}
+
+.filmstrip-scroll::-webkit-scrollbar-thumb {
+  background: var(--accent-copper);
+  border-radius: 999px;
+}
+
+.filmstrip-mask {
+  --fade: 40px;
+  --gap: 16px;
+  container-type: inline-size;
+  mask-image: linear-gradient(
+    to right,
+    rgba(0, 0, 0, 0) 0px,
+    rgba(0, 0, 0, 0.06) calc(var(--fade) * 0.18),
+    rgba(0, 0, 0, 0.22) calc(var(--fade) * 0.38),
+    rgba(0, 0, 0, 0.52) calc(var(--fade) * 0.6),
+    rgba(0, 0, 0, 0.82) calc(var(--fade) * 0.8),
+    rgba(0, 0, 0, 0.95) calc(var(--fade) * 0.92),
+    #000 var(--fade),
+    #000 calc(100% - var(--fade)),
+    rgba(0, 0, 0, 0.95) calc(100% - var(--fade) * 0.92),
+    rgba(0, 0, 0, 0.82) calc(100% - var(--fade) * 0.8),
+    rgba(0, 0, 0, 0.52) calc(100% - var(--fade) * 0.6),
+    rgba(0, 0, 0, 0.22) calc(100% - var(--fade) * 0.38),
+    rgba(0, 0, 0, 0.06) calc(100% - var(--fade) * 0.18),
+    rgba(0, 0, 0, 0) 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    to right,
+    rgba(0, 0, 0, 0) 0px,
+    rgba(0, 0, 0, 0.06) calc(var(--fade) * 0.18),
+    rgba(0, 0, 0, 0.22) calc(var(--fade) * 0.38),
+    rgba(0, 0, 0, 0.52) calc(var(--fade) * 0.6),
+    rgba(0, 0, 0, 0.82) calc(var(--fade) * 0.8),
+    rgba(0, 0, 0, 0.95) calc(var(--fade) * 0.92),
+    #000 var(--fade),
+    #000 calc(100% - var(--fade)),
+    rgba(0, 0, 0, 0.95) calc(100% - var(--fade) * 0.92),
+    rgba(0, 0, 0, 0.82) calc(100% - var(--fade) * 0.8),
+    rgba(0, 0, 0, 0.52) calc(100% - var(--fade) * 0.6),
+    rgba(0, 0, 0, 0.22) calc(100% - var(--fade) * 0.38),
+    rgba(0, 0, 0, 0.06) calc(100% - var(--fade) * 0.18),
+    rgba(0, 0, 0, 0) 100%
+  );
+}
+
+.filmstrip-card {
+  width: calc(100cqi - 2 * var(--fade));
+}
+
+@media (min-width: 640px) {
+  .filmstrip-mask {
+    --fade: 88px;
+    --gap: 24px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .filmstrip-mask {
+    --fade: 72px;
+  }
+
+  .filmstrip-card {
+    width: calc((100cqi - 2 * var(--fade) - var(--gap)) / 2);
+  }
+}
+
+@media (min-width: 1280px) {
+  .filmstrip-mask {
+    --fade: 96px;
+  }
+}
+
+@media (min-width: 1400px) {
+  .filmstrip-mask {
+    --fade: 120px;
+  }
+}
+
+@keyframes roleReveal {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-role-reveal {
+  animation: roleReveal 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
