@@ -14,6 +14,9 @@
   --accent-copper: var(--accent-blue);
   --accent-copper-deep: var(--accent-blue-deep);
   --status-sage: #7ca982;
+  --font-fraunces: 'Fraunces';
+  --font-jakarta: 'Plus Jakarta Sans';
+  --font-mono: 'JetBrains Mono';
 }
 
 @layer base {
