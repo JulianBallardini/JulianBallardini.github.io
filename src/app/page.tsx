@@ -1,19 +1,13 @@
-import { Navbar } from '@/components/Navbar';
-import { Hero } from '@/components/Hero';
-import { ProjectFilmstrip } from '@/components/ProjectFilmstrip';
-import { CopperSpineTimeline } from '@/components/CopperSpineTimeline';
-import { Footer } from '@/components/Footer';
+import type { Metadata } from 'next';
+import { SITE_META } from '@/content/i18n';
+import { HomeClient } from '@/components/HomeClient';
+
+export const metadata: Metadata = {
+  alternates: {
+    canonical: SITE_META.domain
+  }
+};
 
 export default function RootPage() {
-  return (
-    <div className="min-h-screen">
-      <Navbar locale="en" />
-      <main>
-        <Hero locale="en" />
-        <ProjectFilmstrip locale="en" />
-        <CopperSpineTimeline locale="en" />
-      </main>
-      <Footer locale="en" />
-    </div>
-  );
+  return <HomeClient />;
 }

@@ -157,7 +157,7 @@ export function CopperSpineTimeline({ locale }: CopperSpineTimelineProps) {
 
             <div className="mt-6 border-t border-[var(--border-stone)] pt-4">
               <Link
-                href={`/${locale}/work/${featured.slug}`}
+                href={`/work/${featured.slug}`}
                 className="inline-flex items-center gap-1.5 text-sm font-bold text-[var(--accent-copper)] hover:underline"
               >
                 <span>{dict.timeline.caseCta}</span>

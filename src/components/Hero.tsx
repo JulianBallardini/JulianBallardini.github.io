@@ -95,7 +95,7 @@ export function Hero({ locale }: HeroProps) {
 
           <div className="mt-1 flex flex-wrap justify-center gap-3 md:justify-start">
             <Link
-              href={`/${locale}#work`}
+              href="/#work"
               className="inline-flex items-center gap-2 rounded-full bg-gradient-to-br from-[#5BA4E6] to-[#3B82D6] px-5 py-3 text-sm font-bold text-[#0B111A] shadow-[0_10px_26px_rgba(91,164,230,0.25)] transition-transform hover:-translate-y-0.5"
             >
               <span>{dict.hero.projectsCta}</span>
@@ -112,7 +112,7 @@ export function Hero({ locale }: HeroProps) {
             </a>
 
             <Link
-              href={`/${locale}#contact`}
+              href="/#contact"
               className="inline-flex items-center gap-2 rounded-full border border-[var(--border-stone)] bg-[var(--surface-soft)] px-5 py-3 text-sm font-semibold text-[var(--ink-parchment)] transition-colors hover:border-[var(--accent-copper)]"
             >
               <Mail className="h-4 w-4 text-[var(--accent-copper)]" />

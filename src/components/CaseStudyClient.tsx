@@ -1,61 +1,20 @@
-import type { Metadata } from 'next';
+'use client';
+
 import Image from 'next/image';
 import Link from 'next/link';
-import { notFound } from 'next/navigation';
 import { ArrowLeft, ArrowRight, ExternalLink, Github } from 'lucide-react';
-import { DICTIONARIES, isValidLocale, SITE_META, type Locale } from '@/content/i18n';
-import { getProjectBySlug, PROJECTS } from '@/content/projects';
-import { Navbar } from '@/components/Navbar';
-import { Footer } from '@/components/Footer';
+import { DICTIONARIES } from '@/content/i18n';
+import { PROJECTS, type ProjectCaseStudy } from '@/content/projects';
+import { useLocale } from './LocaleProvider';
+import { Navbar } from './Navbar';
+import { Footer } from './Footer';
 
-export function generateStaticParams(): Array<{ locale: Locale; slug: string }> {
-  const locales: Locale[] = ['en', 'es'];
-  return locales.flatMap((locale) =>
-    PROJECTS.map((project) => ({
-      locale,
-      slug: project.slug
-    }))
-  );
+interface CaseStudyClientProps {
+  project: ProjectCaseStudy;
 }
 
-export async function generateMetadata({
-  params
-}: {
-  params: Promise<{ locale: string; slug: string }>;
-}): Promise<Metadata> {
-  const { locale, slug } = await params;
-  if (!isValidLocale(locale)) return {};
-  const project = getProjectBySlug(slug);
-  if (!project) return {};
-
-  return {
-    title: `${project.title[locale]} — ${SITE_META.name}`,
-    description: project.summary[locale],
-    alternates: {
-      canonical: `${SITE_META.domain}/${locale}/work/${slug}`,
-      languages: {
-        en: `${SITE_META.domain}/en/work/${slug}`,
-        es: `${SITE_META.domain}/es/work/${slug}`
-      }
-    }
-  };
-}
-
-export default async function CaseStudyPage({
-  params
-}: {
-  params: Promise<{ locale: string; slug: string }>;
-}) {
-  const { locale, slug } = await params;
-  if (!isValidLocale(locale)) {
-    notFound();
-  }
-
-  const project = getProjectBySlug(slug);
-  if (!project) {
-    notFound();
-  }
-
+export function CaseStudyClient({ project }: CaseStudyClientProps) {
+  const { locale } = useLocale();
   const dict = DICTIONARIES[locale];
   const otherProjects = PROJECTS.filter((p) => p.slug !== project.slug);
 
@@ -65,7 +24,7 @@ export default async function CaseStudyPage({
 
       <main className="mx-auto max-w-[960px] px-6 pb-20 pt-10">
         <Link
-          href={`/${locale}#work`}
+          href="/#work"
           className="font-code mb-8 inline-flex items-center gap-2 text-xs text-[var(--ink-sand)] transition-colors hover:text-[var(--accent-copper)]"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
@@ -196,7 +155,7 @@ export default async function CaseStudyPage({
             {otherProjects.map((other) => (
               <Link
                 key={other.slug}
-                href={`/${locale}/work/${other.slug}`}
+                href={`/work/${other.slug}`}
                 className="group rounded-2xl border border-[var(--border-stone)] bg-[var(--surface-walnut)] p-5 transition-colors hover:border-[var(--accent-copper)]"
               >
                 <span className="font-code mb-1 block text-[11px] text-[var(--accent-copper)]">

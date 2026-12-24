@@ -284,7 +284,7 @@ export function ProjectFilmstrip({ locale }: ProjectFilmstripProps) {
                 </span>
                 <h3 className="font-display mb-2 text-2xl font-semibold text-[var(--ink-parchment)]">
                   <Link
-                    href={`/${locale}/work/${project.slug}`}
+                    href={`/work/${project.slug}`}
                     className="transition-colors hover:text-[var(--accent-copper)]"
                   >
                     {project.title[locale]}
@@ -308,7 +308,7 @@ export function ProjectFilmstrip({ locale }: ProjectFilmstripProps) {
 
               <div className="flex flex-wrap items-center gap-5 border-t border-[var(--border-stone)] pt-4 text-sm font-bold">
                 <Link
-                  href={`/${locale}/work/${project.slug}`}
+                  href={`/work/${project.slug}`}
                   className="inline-flex items-center gap-1.5 text-[var(--accent-copper)] hover:underline"
                 >
                   <span>{dict.filmstrip.readCaseStudy}</span>

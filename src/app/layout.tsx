@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { SITE_META } from '@/content/i18n';
+import { LocaleProvider } from '@/components/LocaleProvider';
 import './globals.css';
 
 export const metadata: Metadata = {
@@ -31,7 +32,7 @@ export default function RootLayout({
         />
       </head>
       <body className="min-h-screen antialiased selection:bg-[#5BA4E6] selection:text-[#0B111A]">
-        {children}
+        <LocaleProvider>{children}</LocaleProvider>
       </body>
     </html>
   );
