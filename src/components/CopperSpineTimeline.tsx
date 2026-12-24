@@ -12,7 +12,7 @@ function MilestoneDot() {
   return (
     <span
       aria-hidden="true"
-      className="absolute -left-[31px] top-7 h-3.5 w-3.5 rounded-full border-[3px] border-[#171311] bg-[var(--accent-copper)] shadow-[0_0_0_2px_#D98245] sm:-left-[47px]"
+      className="absolute -left-[31px] top-7 h-3.5 w-3.5 rounded-full border-[3px] border-[#0B111A] bg-[var(--accent-copper)] shadow-[0_0_0_2px_#5BA4E6] sm:-left-[47px]"
     />
   );
 }
@@ -140,7 +140,7 @@ export function CopperSpineTimeline({ locale }: CopperSpineTimelineProps) {
                 <h3 className="font-code mb-1.5 text-xs text-[var(--accent-copper)]">
                   {dict.timeline.tradeoffLabel}
                 </h3>
-                <p className="text-sm leading-relaxed text-[#E2D8CC]">
+                <p className="text-sm leading-relaxed text-[#DCE7F5]">
                   {featured.tradeoff[locale]}
                 </p>
               </div>
@@ -191,7 +191,7 @@ export function CopperSpineTimeline({ locale }: CopperSpineTimelineProps) {
                     {category.skills.map((skill) => (
                       <span
                         key={skill}
-                        className="rounded-full border border-[var(--border-stone)] bg-[var(--surface-walnut)] px-2.5 py-1 text-xs font-medium text-[#D6CCC0]"
+                        className="rounded-full border border-[var(--border-stone)] bg-[var(--surface-walnut)] px-2.5 py-1 text-xs font-medium text-[#C8D6E8]"
                       >
                         {skill}
                       </span>
@@ -206,65 +206,75 @@ export function CopperSpineTimeline({ locale }: CopperSpineTimelineProps) {
         {/* 05 · Contact & Social Links */}
         <article id="contact" className="relative">
           <MilestoneDot />
-          <div className="flex flex-col gap-6 rounded-[26px] bg-gradient-to-br from-[#D98245] to-[#B45F29] p-7 text-[#171311] shadow-[0_22px_44px_rgba(217,130,69,0.22)] sm:p-9">
-            <div className="flex flex-wrap items-center justify-between gap-6">
-              <div>
-                <h2 className="font-display mb-1.5 text-[clamp(1.7rem,3vw,2.35rem)] font-semibold">
-                  {dict.timeline.contactTitle}
-                </h2>
-                <p className="max-w-[52ch] text-sm font-medium opacity-90 sm:text-base">
-                  {dict.timeline.contactText}
-                </p>
+          <div className="relative overflow-hidden rounded-[26px] border border-[#5BA4E6]/30 bg-gradient-to-br from-[#132033] via-[#101A29] to-[#0D1522] p-7 text-[var(--ink-parchment)] shadow-[0_22px_48px_rgba(0,0,0,0.42)] sm:p-9">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -right-24 -top-24 h-64 w-64 rounded-full bg-[#5BA4E6]/10 blur-3xl"
+            />
+
+            <div className="relative flex flex-col gap-6">
+              <div className="flex flex-wrap items-center justify-between gap-6">
+                <div>
+                  <span className="font-code mb-1.5 block text-xs uppercase tracking-wider text-[var(--accent-copper)]">
+                    05 · {dict.timeline.contactTitle}
+                  </span>
+                  <h2 className="font-display mb-1.5 text-[clamp(1.7rem,3vw,2.35rem)] font-semibold text-[var(--ink-parchment)]">
+                    {dict.timeline.contactTitle}
+                  </h2>
+                  <p className="max-w-[52ch] text-sm leading-relaxed text-[var(--ink-sand)] sm:text-base">
+                    {dict.timeline.contactText}
+                  </p>
+                </div>
+
+                <div className="flex flex-wrap gap-3">
+                  <a
+                    href={`mailto:${SITE_META.email}`}
+                    className="inline-flex items-center gap-2 rounded-full bg-gradient-to-br from-[#5BA4E6] to-[#3B82D6] px-5 py-3 text-sm font-bold text-[#0B111A] shadow-[0_10px_24px_rgba(91,164,230,0.22)] transition-transform hover:-translate-y-0.5"
+                  >
+                    <Mail className="h-4 w-4" />
+                    <span>{dict.timeline.emailButton}</span>
+                  </a>
+
+                  <a
+                    href={SITE_META.cvUrl[locale]}
+                    download
+                    className="inline-flex items-center gap-2 rounded-full border border-[var(--border-stone-hover)] bg-[#0B111A]/60 px-5 py-3 text-sm font-semibold text-[var(--ink-parchment)] transition-colors hover:border-[var(--accent-copper)] hover:text-[var(--accent-copper)]"
+                  >
+                    <FileDown className="h-4 w-4 text-[var(--accent-copper)]" />
+                    <span>{dict.timeline.cvButton}</span>
+                  </a>
+                </div>
               </div>
 
-              <div className="flex flex-wrap gap-3">
+              <div className="flex flex-wrap items-center gap-5 border-t border-[var(--border-stone)] pt-4 text-sm font-semibold text-[var(--ink-sand)]">
                 <a
-                  href={`mailto:${SITE_META.email}`}
-                  className="inline-flex items-center gap-2 rounded-full bg-[#171311] px-5 py-3 text-sm font-bold text-[#F4EDE3] transition-transform hover:-translate-y-0.5"
+                  href={SITE_META.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 transition-colors hover:text-[var(--accent-copper)]"
                 >
-                  <Mail className="h-4 w-4 text-[var(--accent-copper)]" />
-                  <span>{dict.timeline.emailButton}</span>
+                  <Github className="h-4 w-4" />
+                  <span>GitHub</span>
                 </a>
-
                 <a
-                  href={SITE_META.cvUrl[locale]}
-                  download
-                  className="inline-flex items-center gap-2 rounded-full bg-[#FFFDF9] px-5 py-3 text-sm font-bold text-[#171311] transition-transform hover:-translate-y-0.5"
+                  href={SITE_META.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 transition-colors hover:text-[var(--accent-copper)]"
                 >
-                  <FileDown className="h-4 w-4" />
-                  <span>{dict.timeline.cvButton}</span>
+                  <Linkedin className="h-4 w-4" />
+                  <span>LinkedIn</span>
+                </a>
+                <a
+                  href={SITE_META.instagram}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 transition-colors hover:text-[var(--accent-copper)]"
+                >
+                  <Instagram className="h-4 w-4" />
+                  <span>Instagram</span>
                 </a>
               </div>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-5 border-t border-[#171311]/15 pt-4 text-sm font-bold">
-              <a
-                href={SITE_META.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 hover:underline"
-              >
-                <Github className="h-4 w-4" />
-                <span>GitHub</span>
-              </a>
-              <a
-                href={SITE_META.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 hover:underline"
-              >
-                <Linkedin className="h-4 w-4" />
-                <span>LinkedIn</span>
-              </a>
-              <a
-                href={SITE_META.instagram}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 hover:underline"
-              >
-                <Instagram className="h-4 w-4" />
-                <span>Instagram</span>
-              </a>
             </div>
           </div>
         </article>

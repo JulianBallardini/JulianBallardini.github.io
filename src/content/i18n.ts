@@ -80,7 +80,6 @@ export interface Dictionary {
     academicYearPrefix: string;
     academicAllYears: string;
     academicProgressLabel: string;
-    academicGpaLabel: string;
     caseKicker: string;
     caseTitle: string;
     problemLabel: string;
@@ -115,9 +114,9 @@ export interface Dictionary {
 export const DICTIONARIES: Record<Locale, Dictionary> = {
   en: {
     meta: {
-      title: 'Luca Julián Ballardini — Full Stack Developer (2027)',
+      title: 'Luca Julián Ballardini — Full Stack Developer · AI-Integrated Apps',
       description:
-        'Systems Engineering student at UTN Santa Fe building fullstack web applications across React, Next.js, Angular, Spring Boot, and Node.js.'
+        'Systems Engineering student at UTN Santa Fe building fullstack web applications, AI integrations, and workflow automations with Next.js, React, Angular, Spring Boot, and Node.js.'
     },
     nav: {
       about: 'About',
@@ -131,9 +130,9 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
     hero: {
       availability: 'Open to work',
       greeting: "Hi, I'm",
-      rotatingTitles: ['Full Stack Developer', 'Modern Web Applications', 'Building elegant solutions'],
-      tagline: 'Building elegant solutions',
-      lead: 'Systems Engineering student at UTN Santa Fe in Argentina, shipping real fullstack products across React, Next.js, Angular, Spring Boot, and Node.js.',
+      rotatingTitles: ['Full Stack Developer', 'AI-Integrated Web Apps', 'Automation & Modern Software'],
+      tagline: 'AI-Integrated Web Apps',
+      lead: 'Systems Engineering student at UTN Santa Fe, focused on building modern fullstack applications with integrated AI and workflow automation across Next.js, React, Angular, Spring Boot, and Node.js.',
       projectsCta: 'View Projects',
       cvCta: 'Download CV',
       contactCta: 'Contact'
@@ -154,7 +153,7 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       aboutKicker: '01 · ABOUT ME',
       aboutTitle: 'About Me',
       aboutBio:
-        "I'm a Systems Engineering student at the UTN Santa Fe Regional Faculty in Argentina. As an enthusiast, I create web projects to practice the knowledge I've gained in my degree.",
+        "I'm a Systems Engineering student at UTN Santa Fe in Argentina, passionate about fullstack software engineering and deeply interested in integrating Artificial Intelligence and automation into real-world web products.",
       aboutInternship: {
         kicker: 'CURRENT EXPERIENCE',
         period: 'Present',
@@ -172,10 +171,10 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       },
       servicesTitle: 'What I can help with',
       services: [
-        'Frontend development with React, Next.js, and Angular',
+        'Integrating LLMs and AI capabilities into web applications',
+        'Workflow automation and system integration (n8n, APIs)',
         'Fullstack web applications (Next.js / Angular + Spring Boot / Node.js)',
-        'AI-powered application development',
-        'Workflow automation and system integration',
+        'Frontend development with React, Next.js, and Angular',
         'REST API design and relational database modeling (PostgreSQL / MySQL)',
         'Authentication systems (JWT, role-based access control)',
         'Real-time applications using WebSockets',
@@ -191,9 +190,8 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       academicYearPrefix: 'Year',
       academicAllYears: 'All Years',
       academicProgressLabel: 'Degree progress',
-      academicGpaLabel: 'GPA',
       caseKicker: '03 · FEATURED CASE STUDY',
-      caseTitle: 'Candidate Evaluation System (TP-DESO) — Enterprise Patterns & DDL-First PostgreSQL',
+      caseTitle: 'Candidate Evaluation System (TP-DESO) — Next.js 15, Spring Boot 4 & Gemini AI',
       problemLabel: 'THE PROBLEM',
       tradeoffLabel: 'ARCHITECTURE TRADEOFF',
       outcomeLabel: 'VERIFIED OUTCOME',
@@ -201,6 +199,10 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       skillsKicker: '04 · SKILLS',
       skillsTitle: 'Skills',
       skillCategories: [
+        {
+          name: 'AI & Automation',
+          skills: ['n8n', 'Claude', 'OpenCode', 'Antigravity', 'Gemini AI', 'Prompt Engineering']
+        },
         {
           name: 'Frontend',
           skills: ['React', 'Next.js', 'Angular', 'JavaScript', 'TypeScript', 'HTML/CSS', 'Redux.js']
@@ -218,12 +220,12 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
           skills: ['Docker', 'Git', 'AWS', 'Linux', 'Nginx']
         },
         {
-          name: 'AI, Automation & Other',
-          skills: ['n8n', 'Claude', 'OpenCode', 'Antigravity', 'Gemini AI', 'Prompt Engineering', 'English - B1']
+          name: 'Languages',
+          skills: ['Spanish - Native', 'English - B1']
         }
       ],
       contactTitle: 'Contact',
-      contactText: 'Interested in working together? Contact me to discuss projects or opportunities.',
+      contactText: 'Interested in building web products, AI integrations, or process automations together? Reach out to discuss projects or opportunities.',
       emailButton: 'Contact',
       cvButton: 'Download CV'
     },
@@ -245,9 +247,9 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
   },
   es: {
     meta: {
-      title: 'Luca Julián Ballardini — Desarrollador Full Stack (2027)',
+      title: 'Luca Julián Ballardini — Desarrollador Full Stack · Apps con IA',
       description:
-        'Estudiante de Ingeniería en Sistemas (UTN Santa Fe) construyendo aplicaciones web fullstack en React, Next.js, Angular, Spring Boot y Node.js.'
+        'Estudiante de Ingeniería en Sistemas (UTN Santa Fe) enfocado en aplicaciones web fullstack, integración de IA y automatización de procesos con Next.js, React, Angular, Spring Boot y Node.js.'
     },
     nav: {
       about: 'Sobre mí',
@@ -263,11 +265,11 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       greeting: 'Hola, soy',
       rotatingTitles: [
         'Desarrollador Full Stack',
-        'Aplicaciones web modernas',
-        'Construyendo soluciones óptimas'
+        'Apps Web con IA Integrada',
+        'Automatización y Software Moderno'
       ],
-      tagline: 'Construyendo soluciones óptimas',
-      lead: 'Estudiante de Ingeniería en Sistemas de Información en UTN Santa Fe, Argentina, desarrollando productos fullstack reales en React, Next.js, Angular, Spring Boot y Node.js.',
+      tagline: 'Apps Web con IA Integrada',
+      lead: 'Estudiante de Ingeniería en Sistemas en UTN Santa Fe, enfocado en construir aplicaciones fullstack modernas con integración de IA y automatización de procesos en Next.js, React, Angular, Spring Boot y Node.js.',
       projectsCta: 'Ver proyectos',
       cvCta: 'Descargar CV',
       contactCta: 'Contacto'
@@ -288,7 +290,7 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       aboutKicker: '01 · SOBRE MÍ',
       aboutTitle: 'Sobre mí',
       aboutBio:
-        'Soy estudiante de Ingeniería en Sistemas de Información en la UTN Facultad Regional Santa Fe, Argentina. Como apasionado de la programación, hago proyectos web para practicar los conocimientos aprendidos en la carrera.',
+        'Soy estudiante de Ingeniería en Sistemas de Información en la UTN Facultad Regional Santa Fe, Argentina. Me apasiona el desarrollo fullstack y hoy enfoco mi crecimiento profesional en integrar Inteligencia Artificial y automatización en aplicaciones web reales.',
       aboutInternship: {
         kicker: 'EXPERIENCIA ACTUAL',
         period: 'Actualidad',
@@ -306,10 +308,10 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       },
       servicesTitle: 'Qué puedo hacer',
       services: [
-        'Desarrollo frontend con React, Next.js y Angular',
+        'Integración de IA y LLMs en aplicaciones web modernas',
+        'Automatización de flujos de trabajo e integración de sistemas (n8n, APIs)',
         'Aplicaciones web fullstack (Next.js / Angular + Spring Boot / Node.js)',
-        'Desarrollo de aplicaciones impulsadas por Inteligencia Artificial',
-        'Automatización de procesos e integración entre sistemas',
+        'Desarrollo frontend con React, Next.js y Angular',
         'Diseño de APIs REST y modelado relacional (PostgreSQL / MySQL)',
         'Sistemas de autenticación y roles (JWT / RBAC)',
         'Funcionalidades en tiempo real con WebSockets',
@@ -325,9 +327,8 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       academicYearPrefix: 'Año',
       academicAllYears: 'Todos los años',
       academicProgressLabel: 'Avance de carrera',
-      academicGpaLabel: 'Promedio',
       caseKicker: '03 · CASO TÉCNICO DESTACADO',
-      caseTitle: 'Sistema de Evaluación de Candidatos (TP-DESO) — Patrones Enterprise y PostgreSQL DDL-First',
+      caseTitle: 'Sistema de Evaluación de Candidatos (TP-DESO) — Next.js 15, Spring Boot 4 y Gemini AI',
       problemLabel: 'EL PROBLEMA',
       tradeoffLabel: 'DECISIÓN DE ARQUITECTURA',
       outcomeLabel: 'RESULTADO VERIFICADO',
@@ -335,6 +336,10 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       skillsKicker: '04 · CONOCIMIENTOS',
       skillsTitle: 'Conocimientos',
       skillCategories: [
+        {
+          name: 'IA y Automatización',
+          skills: ['n8n', 'Claude', 'OpenCode', 'Antigravity', 'Gemini AI', 'Prompt Engineering']
+        },
         {
           name: 'Frontend',
           skills: ['React', 'Next.js', 'Angular', 'JavaScript', 'TypeScript', 'HTML/CSS', 'Redux.js']
@@ -352,12 +357,12 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
           skills: ['Docker', 'Git', 'AWS', 'Linux', 'Nginx']
         },
         {
-          name: 'IA, Automatización y Otros',
-          skills: ['n8n', 'Claude', 'OpenCode', 'Antigravity', 'Gemini AI', 'Prompt Engineering', 'Inglés - B1']
+          name: 'Idiomas',
+          skills: ['Español - Nativo', 'Inglés - B1']
         }
       ],
       contactTitle: 'Contacto',
-      contactText: '¿Interesado en trabajar juntos? Contáctame para discutir proyectos o oportunidades.',
+      contactText: '¿Te interesa construir aplicaciones web, integraciones con IA o automatizaciones juntos? Escribime para charlar sobre proyectos u oportunidades.',
       emailButton: 'Contactar',
       cvButton: 'Descargar CV'
     },

@@ -1,6 +1,5 @@
 'use client';
 
-import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { FileDown, Globe } from 'lucide-react';
@@ -19,22 +18,13 @@ export function Navbar({ locale }: NavbarProps) {
   const targetSwitchHref = switchedPath === pathname ? `/${otherLocale}` : switchedPath;
 
   return (
-    <header className="sticky top-0 z-50 border-b border-[var(--border-stone)] bg-[#171311]/85 backdrop-blur-md">
+    <header className="sticky top-0 z-50 border-b border-[var(--border-stone)] bg-[#0B111A]/85 backdrop-blur-md">
       <div className="mx-auto flex max-w-[1200px] flex-wrap items-center justify-between gap-3 px-6 py-3.5">
         <Link
           href={`/${locale}`}
-          className="group font-code inline-flex items-center gap-2.5 text-sm font-semibold tracking-wider text-[var(--ink-parchment)] transition-colors hover:text-[var(--accent-copper)]"
+          className="font-code text-sm font-semibold tracking-wider text-[var(--ink-parchment)] transition-colors hover:text-[var(--accent-copper)]"
         >
-          <span className="relative h-7 w-7 shrink-0 overflow-hidden rounded-full border border-[var(--accent-copper)]/60 bg-[var(--surface-soft)] transition-transform group-hover:scale-105">
-            <Image
-              src="/assets/avatar-circle.png"
-              alt={SITE_META.name}
-              fill
-              sizes="28px"
-              className="object-cover"
-            />
-          </span>
-          <span>{SITE_META.monogram}</span>
+          {SITE_META.monogram}
         </Link>
 
         <nav
@@ -73,7 +63,7 @@ export function Navbar({ locale }: NavbarProps) {
           <a
             href={SITE_META.cvUrl[locale]}
             download
-            className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-br from-[#D98245] to-[#B45F29] px-3.5 py-1.5 text-xs font-bold text-[#171311] transition-opacity hover:opacity-90"
+            className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-br from-[#5BA4E6] to-[#3B82D6] px-3.5 py-1.5 text-xs font-bold text-[#0B111A] transition-opacity hover:opacity-90"
           >
             <FileDown className="h-3.5 w-3.5" />
             <span>{dict.nav.resumePdf}</span>

@@ -96,7 +96,7 @@ export function Hero({ locale }: HeroProps) {
           <div className="mt-1 flex flex-wrap justify-center gap-3 md:justify-start">
             <Link
               href={`/${locale}#work`}
-              className="inline-flex items-center gap-2 rounded-full bg-gradient-to-br from-[#D98245] to-[#B45F29] px-5 py-3 text-sm font-bold text-[#171311] shadow-[0_10px_26px_rgba(217,130,69,0.25)] transition-transform hover:-translate-y-0.5"
+              className="inline-flex items-center gap-2 rounded-full bg-gradient-to-br from-[#5BA4E6] to-[#3B82D6] px-5 py-3 text-sm font-bold text-[#0B111A] shadow-[0_10px_26px_rgba(91,164,230,0.25)] transition-transform hover:-translate-y-0.5"
             >
               <span>{dict.hero.projectsCta}</span>
               <ArrowDown className="h-4 w-4" />
@@ -149,8 +149,8 @@ export function Hero({ locale }: HeroProps) {
 
         {/* Right Column: Editorial 3:4 Portrait Card */}
         <div className="mx-auto w-full max-w-[330px] md:col-span-5 md:max-w-[360px]">
-          <div className="relative rounded-[32px] bg-[radial-gradient(circle_at_50%_20%,rgba(217,130,69,0.22)_0%,transparent_72%)] p-1.5">
-            <figure className="overflow-hidden rounded-[28px] border border-[#D98245]/55 bg-[var(--surface-walnut)] p-2.5 shadow-[0_24px_54px_rgba(0,0,0,0.48)]">
+          <div className="relative rounded-[32px] bg-[radial-gradient(circle_at_50%_20%,rgba(91,164,230,0.22)_0%,transparent_72%)] p-1.5">
+            <figure className="overflow-hidden rounded-[28px] border border-[#5BA4E6]/55 bg-[var(--surface-walnut)] p-2.5 shadow-[0_24px_54px_rgba(0,0,0,0.48)]">
               <div className="relative aspect-[3/4] w-full overflow-hidden rounded-[20px] bg-[var(--surface-soft)]">
                 <Image
                   src="/assets/portrait.jpg"
@@ -160,11 +160,11 @@ export function Hero({ locale }: HeroProps) {
                   className="object-cover object-[center_20%]"
                 />
 
-                <figcaption className="absolute inset-x-3 bottom-3 flex items-center justify-between gap-2 rounded-2xl border border-white/15 bg-[#171311]/78 px-3.5 py-2.5 text-left backdrop-blur-md">
-                  <span className="font-code text-[11px] font-medium text-[#F4EDE3]">
+                <figcaption className="absolute inset-x-3 bottom-3 flex items-center justify-between gap-2 rounded-2xl border border-white/15 bg-[#0B111A]/78 px-3.5 py-2.5 text-left backdrop-blur-md">
+                  <span className="font-code text-[11px] font-medium text-[#EEF4FB]">
                     Santa Fe, AR · UTC-3
                   </span>
-                  <span className="font-code text-[11px] font-semibold text-[#D98245]">
+                  <span className="font-code text-[11px] font-semibold text-[#5BA4E6]">
                     UTN FRSF
                   </span>
                 </figcaption>

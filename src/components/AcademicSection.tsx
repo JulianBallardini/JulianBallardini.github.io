@@ -3,7 +3,6 @@
 import { useState } from 'react';
 import { CheckCircle2, Circle, Clock, GraduationCap } from 'lucide-react';
 import {
-  ACADEMIC_GPA,
   ACADEMIC_YEARS,
   APPROVED_COURSES,
   APPROVED_PERCENTAGE,
@@ -39,10 +38,10 @@ export function AcademicSection({ locale }: AcademicSectionProps) {
       iconColor: 'text-[#7CA982]'
     },
     'in-progress': {
-      badge: 'border-[#D98245]/45 bg-[#D98245]/15 text-[#F0A875]',
+      badge: 'border-[#5BA4E6]/45 bg-[#5BA4E6]/15 text-[#93C5FD]',
       label: dict.timeline.academicInProgress,
       Icon: Clock,
-      iconColor: 'text-[#D98245]'
+      iconColor: 'text-[#5BA4E6]'
     },
     pending: {
       badge: 'border-[var(--border-stone)] bg-[var(--surface-walnut)] text-[var(--ink-muted)]',
@@ -53,15 +52,11 @@ export function AcademicSection({ locale }: AcademicSectionProps) {
   };
 
   const pendingCourses = TOTAL_COURSES - APPROVED_COURSES - IN_PROGRESS_COURSES;
-  const formattedGpa =
-    locale === 'es'
-      ? ACADEMIC_GPA.withoutFails.toFixed(2).replace('.', ',')
-      : ACADEMIC_GPA.withoutFails.toFixed(2);
 
   return (
     <div>
-      {/* Header + 4-KPI Summary Strip */}
-      <div className="flex flex-col gap-5">
+      {/* Header + 3-KPI Summary Strip */}
+      <div className="flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between">
         <div>
           <span className="font-code mb-1.5 inline-flex items-center gap-1.5 text-xs tracking-wider text-[var(--accent-copper)]">
             <GraduationCap className="h-3.5 w-3.5" />
@@ -75,7 +70,7 @@ export function AcademicSection({ locale }: AcademicSectionProps) {
           </p>
         </div>
 
-        <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+        <div className="grid grid-cols-3 gap-2.5 sm:min-w-[320px]">
           <div className="rounded-2xl border border-[#7CA982]/35 bg-[#7CA982]/10 px-3.5 py-2.5">
             <div className="font-code text-lg font-bold text-[#9EC9A3]">
               {APPROVED_COURSES}
@@ -86,11 +81,11 @@ export function AcademicSection({ locale }: AcademicSectionProps) {
             </div>
           </div>
 
-          <div className="rounded-2xl border border-[#D98245]/40 bg-[#D98245]/10 px-3.5 py-2.5">
-            <div className="font-code text-lg font-bold text-[#F0A875]">
+          <div className="rounded-2xl border border-[#5BA4E6]/40 bg-[#5BA4E6]/10 px-3.5 py-2.5">
+            <div className="font-code text-lg font-bold text-[#93C5FD]">
               {IN_PROGRESS_COURSES}
             </div>
-            <div className="font-code text-[10px] uppercase tracking-wider text-[#F0A875]/85">
+            <div className="font-code text-[10px] uppercase tracking-wider text-[#93C5FD]/85">
               {dict.timeline.academicInProgress}
             </div>
           </div>
@@ -101,18 +96,6 @@ export function AcademicSection({ locale }: AcademicSectionProps) {
             </div>
             <div className="font-code text-[10px] uppercase tracking-wider text-[var(--ink-sand)]">
               {dict.timeline.academicProgressLabel}
-            </div>
-          </div>
-
-          <div className="rounded-2xl border border-[var(--accent-copper)]/40 bg-[var(--surface-walnut)] px-3.5 py-2.5">
-            <div className="font-code text-lg font-bold text-[var(--accent-copper)]">
-              {formattedGpa}
-              <span className="text-xs font-normal text-[var(--ink-sand)]/70">
-                /{ACADEMIC_GPA.scale}
-              </span>
-            </div>
-            <div className="font-code text-[10px] uppercase tracking-wider text-[var(--ink-sand)]">
-              {dict.timeline.academicGpaLabel}
             </div>
           </div>
         </div>
@@ -126,25 +109,25 @@ export function AcademicSection({ locale }: AcademicSectionProps) {
               <span className="h-2.5 w-2.5 rounded-full bg-[#7CA982]" aria-hidden="true" />
               {APPROVED_COURSES} {dict.timeline.academicApproved} ({APPROVED_PERCENTAGE}%)
             </span>
-            <span className="inline-flex items-center gap-1.5 text-[#F0A875]">
-              <span className="h-2.5 w-2.5 rounded-full bg-[#D98245]" aria-hidden="true" />
+            <span className="inline-flex items-center gap-1.5 text-[#93C5FD]">
+              <span className="h-2.5 w-2.5 rounded-full bg-[#5BA4E6]" aria-hidden="true" />
               {IN_PROGRESS_COURSES} {dict.timeline.academicInProgress} ({IN_PROGRESS_PERCENTAGE}%)
             </span>
             <span className="inline-flex items-center gap-1.5 text-[var(--ink-muted)]">
-              <span className="h-2.5 w-2.5 rounded-full bg-[#3E352F]" aria-hidden="true" />
+              <span className="h-2.5 w-2.5 rounded-full bg-[#2D3D56]" aria-hidden="true" />
               {pendingCourses} {dict.timeline.academicPending}
             </span>
           </div>
         </div>
 
-        <div className="flex h-3 w-full overflow-hidden rounded-full bg-[#362E29]">
+        <div className="flex h-3 w-full overflow-hidden rounded-full bg-[#243247]">
           <div
             className="h-full bg-[#7CA982] transition-all duration-300"
             style={{ width: `${APPROVED_PERCENTAGE}%` }}
             title={`${APPROVED_COURSES} ${dict.timeline.academicApproved}`}
           />
           <div
-            className="h-full bg-[#D98245] transition-all duration-300"
+            className="h-full bg-[#5BA4E6] transition-all duration-300"
             style={{ width: `${IN_PROGRESS_PERCENTAGE}%` }}
             title={`${IN_PROGRESS_COURSES} ${dict.timeline.academicInProgress}`}
           />
@@ -170,7 +153,7 @@ export function AcademicSection({ locale }: AcademicSectionProps) {
           aria-pressed={selectedYear === 'all'}
           className={`font-code rounded-full border px-3 py-1 text-xs transition-colors ${
             selectedYear === 'all'
-              ? 'border-[var(--accent-copper)] bg-[var(--accent-copper)] font-bold text-[#171311]'
+              ? 'border-[var(--accent-copper)] bg-[var(--accent-copper)] font-bold text-[#0B111A]'
               : 'border-[var(--border-stone)] bg-[var(--surface-walnut)] text-[var(--ink-sand)] hover:border-[var(--accent-copper)]'
           }`}
         >
@@ -200,7 +183,7 @@ export function AcademicSection({ locale }: AcademicSectionProps) {
               aria-pressed={isSelected}
               className={`flex flex-col justify-between gap-2 rounded-2xl border p-3 text-left transition-all ${
                 isSelected
-                  ? 'border-[var(--accent-copper)] bg-[#2B231E] ring-1 ring-[var(--accent-copper)]'
+                  ? 'border-[var(--accent-copper)] bg-[#1D2B3E] ring-1 ring-[var(--accent-copper)]'
                   : 'border-[var(--border-stone)] bg-[var(--surface-walnut)] hover:border-[var(--accent-copper)]/60'
               }`}
             >
@@ -217,13 +200,13 @@ export function AcademicSection({ locale }: AcademicSectionProps) {
                 <div className="font-code mb-1.5 text-[11px] text-[var(--ink-sand)]">
                   {approved}/{total}
                 </div>
-                <div className="flex h-1.5 w-full overflow-hidden rounded-full bg-[#362E29]">
+                <div className="flex h-1.5 w-full overflow-hidden rounded-full bg-[#243247]">
                   <div
                     className="h-full bg-[#7CA982]"
                     style={{ width: `${approvedPct}%` }}
                   />
                   <div
-                    className="h-full bg-[#D98245]"
+                    className="h-full bg-[#5BA4E6]"
                     style={{ width: `${inProgPct}%` }}
                   />
                 </div>

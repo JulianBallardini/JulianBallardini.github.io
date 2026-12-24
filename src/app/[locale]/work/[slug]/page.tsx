@@ -89,7 +89,7 @@ export default async function CaseStudyPage({
                 href={project.liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full bg-gradient-to-br from-[#D98245] to-[#B45F29] px-5 py-2.5 text-sm font-bold text-[#171311] transition-transform hover:-translate-y-0.5"
+                className="inline-flex items-center gap-2 rounded-full bg-gradient-to-br from-[#5BA4E6] to-[#3B82D6] px-5 py-2.5 text-sm font-bold text-[#0B111A] transition-transform hover:-translate-y-0.5"
               >
                 <span>{dict.casePage.liveButton}</span>
                 <ExternalLink className="h-4 w-4" />
@@ -133,7 +133,7 @@ export default async function CaseStudyPage({
             <h2 className="font-code mb-2 text-xs text-[var(--accent-copper)]">
               {dict.casePage.tradeoffTitle}
             </h2>
-            <p className="text-sm leading-relaxed text-[#E2D8CC]">
+            <p className="text-sm leading-relaxed text-[#DCE7F5]">
               {project.tradeoff[locale]}
             </p>
           </div>
@@ -157,7 +157,7 @@ export default async function CaseStudyPage({
             {project.stack.map((tech) => (
               <span
                 key={tech}
-                className="rounded-full border border-[var(--border-stone)] bg-[var(--surface-walnut)] px-3 py-1.5 text-xs font-medium text-[#D6CCC0]"
+                className="rounded-full border border-[var(--border-stone)] bg-[var(--surface-walnut)] px-3 py-1.5 text-xs font-medium text-[#C8D6E8]"
               >
                 {tech}
               </span>

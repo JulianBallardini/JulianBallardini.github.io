@@ -1,16 +1,18 @@
 @import "tailwindcss";
 
 :root {
-  --bg-espresso: #171311;
-  --surface-walnut: #211c19;
-  --surface-soft: #28221e;
-  --border-stone: #362e29;
-  --border-stone-hover: #4e423b;
-  --ink-parchment: #f4ede3;
-  --ink-sand: #c2b7aa;
-  --ink-muted: #9c9083;
-  --accent-copper: #d98245;
-  --accent-copper-deep: #b45f29;
+  --bg-espresso: #0b111a;
+  --surface-walnut: #121a26;
+  --surface-soft: #182232;
+  --border-stone: #243247;
+  --border-stone-hover: #354866;
+  --ink-parchment: #eef4fb;
+  --ink-sand: #a6b7cc;
+  --ink-muted: #7d90a8;
+  --accent-blue: #5ba4e6;
+  --accent-blue-deep: #3b82d6;
+  --accent-copper: var(--accent-blue);
+  --accent-copper-deep: var(--accent-blue-deep);
   --status-sage: #7ca982;
 }
 
@@ -36,7 +38,7 @@
   body {
     background-color: var(--bg-espresso);
     background-image:
-      radial-gradient(ellipse 65% 38% at 50% 0%, rgba(217, 130, 69, 0.16), transparent),
+      radial-gradient(ellipse 65% 38% at 50% 0%, rgba(91, 164, 230, 0.16), transparent),
       radial-gradient(circle at 85% 65%, rgba(124, 169, 130, 0.06), transparent 42%);
     color: var(--ink-parchment);
     font-family: var(--font-jakarta), system-ui, -apple-system, sans-serif;

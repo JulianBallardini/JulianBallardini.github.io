@@ -246,7 +246,7 @@ export function ProjectFilmstrip({ locale }: ProjectFilmstripProps) {
                     type="button"
                     onClick={() => setLightbox({ slug: project.slug, index: shotIdx })}
                     aria-label="Fullscreen preview"
-                    className="absolute right-2.5 top-2.5 grid h-8 w-8 place-items-center rounded-full border border-white/20 bg-[#171311]/75 text-[#F4EDE3] backdrop-blur-sm transition-colors hover:border-[var(--accent-copper)] hover:text-[var(--accent-copper)]"
+                    className="absolute right-2.5 top-2.5 grid h-8 w-8 place-items-center rounded-full border border-white/20 bg-[#0B111A]/75 text-[#EEF4FB] backdrop-blur-sm transition-colors hover:border-[var(--accent-copper)] hover:text-[var(--accent-copper)]"
                   >
                     <Maximize2 className="h-3.5 w-3.5" />
                   </button>
@@ -258,12 +258,12 @@ export function ProjectFilmstrip({ locale }: ProjectFilmstripProps) {
                         type="button"
                         onClick={() => stepShot(project.slug, project.gallery.length, -1)}
                         aria-label={dict.filmstrip.prevShot}
-                        className="grid h-7 w-7 place-items-center rounded-full border border-white/20 bg-[#171311]/80 text-[#F4EDE3] backdrop-blur-sm hover:border-[var(--accent-copper)]"
+                        className="grid h-7 w-7 place-items-center rounded-full border border-white/20 bg-[#0B111A]/80 text-[#EEF4FB] backdrop-blur-sm hover:border-[var(--accent-copper)]"
                       >
                         <ChevronLeft className="h-4 w-4" />
                       </button>
 
-                      <span className="font-code rounded-full border border-white/15 bg-[#171311]/80 px-2.5 py-0.5 text-[11px] text-[#F4EDE3] backdrop-blur-sm">
+                      <span className="font-code rounded-full border border-white/15 bg-[#0B111A]/80 px-2.5 py-0.5 text-[11px] text-[#EEF4FB] backdrop-blur-sm">
                         {shotIdx + 1} / {project.gallery.length}
                       </span>
 
@@ -271,7 +271,7 @@ export function ProjectFilmstrip({ locale }: ProjectFilmstripProps) {
                         type="button"
                         onClick={() => stepShot(project.slug, project.gallery.length, 1)}
                         aria-label={dict.filmstrip.nextShot}
-                        className="grid h-7 w-7 place-items-center rounded-full border border-white/20 bg-[#171311]/80 text-[#F4EDE3] backdrop-blur-sm hover:border-[var(--accent-copper)]"
+                        className="grid h-7 w-7 place-items-center rounded-full border border-white/20 bg-[#0B111A]/80 text-[#EEF4FB] backdrop-blur-sm hover:border-[var(--accent-copper)]"
                       >
                         <ChevronRight className="h-4 w-4" />
                       </button>
@@ -298,7 +298,7 @@ export function ProjectFilmstrip({ locale }: ProjectFilmstripProps) {
                   {project.stack.map((tech) => (
                     <span
                       key={tech}
-                      className="rounded-full border border-[var(--border-stone)] bg-[var(--surface-soft)] px-2.5 py-1 text-xs font-medium text-[#D6CCC0]"
+                      className="rounded-full border border-[var(--border-stone)] bg-[var(--surface-soft)] px-2.5 py-1 text-xs font-medium text-[#C8D6E8]"
                     >
                       {tech}
                     </span>
@@ -402,7 +402,7 @@ export function ProjectFilmstrip({ locale }: ProjectFilmstripProps) {
               </button>
             </div>
 
-            <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-[var(--border-stone)] bg-[#120F0D]">
+            <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-[var(--border-stone)] bg-[#070B12]">
               <Image
                 src={
                   activeLightboxProject.gallery[lightbox.index] ??

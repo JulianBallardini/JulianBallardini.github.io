@@ -95,7 +95,7 @@ export const APPROVED_PERCENTAGE = Math.round((APPROVED_COURSES / TOTAL_COURSES)
 export const IN_PROGRESS_PERCENTAGE = Math.round((IN_PROGRESS_COURSES / TOTAL_COURSES) * 100);
 
 export const ACADEMIC_GPA = {
-  withoutFails: 7.22,
-  withFails: 6.25,
+  withoutFails: 7.26,
+  withFails: 6.32,
   scale: 10
 } as const;
