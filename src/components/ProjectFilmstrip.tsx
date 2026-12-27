@@ -167,7 +167,7 @@ export function ProjectFilmstrip({ locale }: ProjectFilmstripProps) {
     : undefined;
 
   return (
-    <section id="work" className="pb-14 pt-4">
+    <section id="work" className="scroll-mt-24 pb-14 pt-10">
       <div className="mx-auto mb-6 flex max-w-[1200px] flex-wrap items-end justify-between gap-4 px-6">
         <div>
           <span className="font-code mb-1.5 block text-xs tracking-wider text-[var(--accent-copper)]">

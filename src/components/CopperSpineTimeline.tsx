@@ -25,7 +25,7 @@ export function CopperSpineTimeline({ locale }: CopperSpineTimelineProps) {
     <section className="mx-auto max-w-[920px] px-6 pb-20 pt-4">
       <div className="relative flex flex-col gap-9 border-l-2 border-[var(--accent-copper)] pl-6 sm:pl-10">
         {/* 01 · About Me & 6 Services */}
-        <article id="about" className="relative">
+        <article id="about" className="relative scroll-mt-24">
           <MilestoneDot />
           <div className="rounded-3xl border border-[var(--border-stone)] bg-[var(--surface-walnut)] p-6 shadow-[0_18px_36px_rgba(0,0,0,0.28)] sm:p-8">
             <span className="font-code mb-1.5 block text-xs tracking-wider text-[var(--accent-copper)]">
@@ -108,7 +108,7 @@ export function CopperSpineTimeline({ locale }: CopperSpineTimelineProps) {
         </article>
 
         {/* 02 · Academic Degree (Full 5-Year UTN Curriculum) */}
-        <article id="academic" className="relative">
+        <article id="academic" className="relative scroll-mt-24">
           <MilestoneDot />
           <div className="rounded-3xl border border-[var(--border-stone)] bg-[var(--surface-soft)] p-6 shadow-[0_18px_36px_rgba(0,0,0,0.28)] sm:p-8">
             <AcademicSection locale={locale} />
@@ -116,7 +116,7 @@ export function CopperSpineTimeline({ locale }: CopperSpineTimelineProps) {
         </article>
 
         {/* 03 · Featured Case Study */}
-        <article id="case-study" className="relative">
+        <article id="case-study" className="relative scroll-mt-24">
           <MilestoneDot />
           <div className="rounded-3xl border border-[var(--border-stone)] bg-[var(--surface-walnut)] p-6 shadow-[0_18px_36px_rgba(0,0,0,0.28)] sm:p-8">
             <span className="font-code mb-1.5 block text-xs tracking-wider text-[var(--accent-copper)]">
@@ -168,7 +168,7 @@ export function CopperSpineTimeline({ locale }: CopperSpineTimelineProps) {
         </article>
 
         {/* 04 · Skills / Experience Matrix (All 5 Categories) */}
-        <article id="experience" className="relative">
+        <article id="experience" className="relative scroll-mt-24">
           <MilestoneDot />
           <div className="rounded-3xl border border-[var(--border-stone)] bg-[var(--surface-walnut)] p-6 shadow-[0_18px_36px_rgba(0,0,0,0.28)] sm:p-8">
             <span className="font-code mb-1.5 block text-xs tracking-wider text-[var(--accent-copper)]">
@@ -204,7 +204,7 @@ export function CopperSpineTimeline({ locale }: CopperSpineTimelineProps) {
         </article>
 
         {/* 05 · Contact & Social Links */}
-        <article id="contact" className="relative">
+        <article id="contact" className="relative scroll-mt-24">
           <MilestoneDot />
           <div className="relative overflow-hidden rounded-[26px] border border-[#5BA4E6]/30 bg-gradient-to-br from-[#132033] via-[#101A29] to-[#0D1522] p-7 text-[var(--ink-parchment)] shadow-[0_22px_48px_rgba(0,0,0,0.42)] sm:p-9">
             <div

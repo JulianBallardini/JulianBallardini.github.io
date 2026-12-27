@@ -32,9 +32,9 @@ export function Hero({ locale }: HeroProps) {
   return (
     <section
       id="top"
-      className="mx-auto max-w-[1080px] px-6 pb-14 pt-12 md:pb-16 md:pt-16"
+      className="mx-auto flex min-h-[calc(100svh-var(--navbar-height))] max-w-[1080px] scroll-mt-24 flex-col justify-center px-6 py-8 md:py-12"
     >
-      <div className="grid grid-cols-1 items-center gap-10 md:grid-cols-12">
+      <div className="grid w-full grid-cols-1 items-center gap-10 md:grid-cols-12">
         {/* Left Column: Positioning, Animated Role Block & Actions */}
         <div className="flex flex-col items-center gap-5 text-center md:col-span-7 md:items-start md:text-left">
           <span className="inline-flex items-center gap-2 rounded-full border border-[#7CA982]/40 bg-[#7CA982]/15 px-3.5 py-1.5 text-xs font-semibold text-[#9EC9A3]">

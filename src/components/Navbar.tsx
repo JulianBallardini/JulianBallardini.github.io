@@ -16,7 +16,7 @@ export function Navbar({ locale }: NavbarProps) {
 
   return (
     <header className="sticky top-0 z-50 border-b border-[var(--border-stone)] bg-[#0B111A]/85 backdrop-blur-md">
-      <div className="mx-auto flex max-w-[1200px] flex-wrap items-center justify-between gap-3 px-6 py-3.5">
+      <div className="mx-auto flex min-h-[60px] max-w-[1200px] flex-wrap items-center justify-between gap-3 px-6 py-3">
         <Link
           href="/"
           className="font-code text-sm font-semibold tracking-wider text-[var(--ink-parchment)] transition-colors hover:text-[var(--accent-copper)]"

@@ -17,11 +17,13 @@
   --font-fraunces: 'Fraunces';
   --font-jakarta: 'Plus Jakarta Sans';
   --font-mono: 'JetBrains Mono';
+  --navbar-height: 61px;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: calc(var(--navbar-height) + 28px);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
