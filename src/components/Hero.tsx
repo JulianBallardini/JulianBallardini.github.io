@@ -3,11 +3,35 @@
 import { useEffect, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowDown, FileDown, Github, Linkedin, Mail } from 'lucide-react';
+import { ArrowDown, ChevronDown, FileDown, Github, Linkedin, Mail } from 'lucide-react';
 import { DICTIONARIES, SITE_META, type Locale } from '@/content/i18n';
 
 interface HeroProps {
   locale: Locale;
+}
+
+function ScrollCue({ href, label }: { href: string; label: string }) {
+  return (
+    <Link
+      href={href}
+      aria-label={label}
+      className="group inline-flex flex-col items-center gap-1.5 text-[var(--ink-muted)] transition-colors hover:text-[var(--ink-parchment)]"
+    >
+      <span className="flex h-7 w-[18px] justify-center rounded-full border border-[var(--border-stone-hover)] pt-1.5 transition-colors group-hover:border-[var(--accent-copper)]">
+        <span
+          aria-hidden="true"
+          className="animate-scroll-wheel h-1.5 w-1 rounded-full bg-[var(--accent-copper)]"
+        />
+      </span>
+      <span className="font-code text-[10px] uppercase tracking-[0.18em]">
+        {label}
+      </span>
+      <ChevronDown
+        aria-hidden="true"
+        className="animate-scroll-chevron -mt-1 h-3.5 w-3.5 text-[var(--accent-copper)]"
+      />
+    </Link>
+  );
 }
 
 export function Hero({ locale }: HeroProps) {
@@ -32,11 +56,12 @@ export function Hero({ locale }: HeroProps) {
   return (
     <section
       id="top"
-      className="mx-auto flex min-h-[calc(100svh-var(--navbar-height))] max-w-[1200px] scroll-mt-24 flex-col justify-center px-6 py-8 md:py-10 lg:py-14"
+      className="relative mx-auto flex max-w-[1200px] scroll-mt-24 flex-col px-6 md:min-h-[calc(100svh-var(--navbar-height))] md:justify-between md:pb-5 md:pt-8 lg:pb-6 lg:pt-10"
     >
-      <div className="grid w-full grid-cols-1 items-center gap-10 md:grid-cols-12 lg:gap-14">
+      <div className="grid w-full grid-cols-1 items-center md:my-auto md:grid-cols-12 md:gap-10 lg:gap-14">
         {/* Left Column: Positioning, Animated Role Block & Actions */}
-        <div className="flex flex-col items-center gap-5 text-center md:col-span-7 md:items-start md:text-left lg:gap-6">
+        <div className="flex min-h-[calc(100svh-var(--navbar-height))] flex-col justify-between py-6 md:col-span-7 md:min-h-0 md:justify-center md:py-0">
+          <div className="my-auto flex flex-col items-center gap-5 text-center md:my-0 md:items-start md:text-left lg:gap-6">
           <span className="inline-flex items-center gap-2 rounded-full border border-[#7CA982]/40 bg-[#7CA982]/15 px-3.5 py-1.5 text-xs font-semibold text-[#9EC9A3] lg:px-4 lg:py-2 lg:text-sm">
             <span className="h-2 w-2 rounded-full bg-[var(--status-sage)] lg:h-2.5 lg:w-2.5" aria-hidden="true" />
             <span>{steadyAvailability}</span>
@@ -145,10 +170,19 @@ export function Hero({ locale }: HeroProps) {
               <span>LinkedIn</span>
             </a>
           </div>
+          </div>
+
+          {/* Mobile-only Scroll Indicator */}
+          <div className="flex justify-center pb-1 pt-5 md:hidden">
+            <ScrollCue href="/#portrait" label={dict.hero.scrollCue} />
+          </div>
         </div>
 
         {/* Right Column: Editorial 3:4 Portrait Card */}
-        <div className="mx-auto w-full max-w-[330px] md:col-span-5 md:max-w-[380px] lg:max-w-[405px] xl:max-w-[435px]">
+        <div
+          id="portrait"
+          className="mx-auto w-full max-w-[330px] scroll-mt-24 pb-12 pt-8 md:col-span-5 md:max-w-[360px] md:py-0 lg:max-w-[395px] xl:max-w-[435px]"
+        >
           <div className="relative rounded-[32px] bg-[radial-gradient(circle_at_50%_20%,rgba(91,164,230,0.22)_0%,transparent_72%)] p-1.5">
             <figure className="overflow-hidden rounded-[28px] border border-[#5BA4E6]/55 bg-[var(--surface-walnut)] p-2.5 shadow-[0_24px_54px_rgba(0,0,0,0.48)]">
               <div className="relative aspect-[3/4] w-full overflow-hidden rounded-[20px] bg-[var(--surface-soft)]">
@@ -172,6 +206,11 @@ export function Hero({ locale }: HeroProps) {
             </figure>
           </div>
         </div>
+      </div>
+
+      {/* Desktop-only Scroll Indicator */}
+      <div className="hidden justify-center pt-5 md:flex">
+        <ScrollCue href="/#work" label={dict.hero.scrollCue} />
       </div>
     </section>
   );

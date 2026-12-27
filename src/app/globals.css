@@ -165,3 +165,41 @@
 .animate-role-reveal {
   animation: roleReveal 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
+
+@keyframes scrollWheel {
+  0% {
+    opacity: 0;
+    transform: translateY(0);
+  }
+  25% {
+    opacity: 1;
+  }
+  75% {
+    opacity: 1;
+    transform: translateY(8px);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+@keyframes scrollChevron {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: translateY(0);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(4px);
+  }
+}
+
+.animate-scroll-wheel {
+  animation: scrollWheel 1.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.animate-scroll-chevron {
+  animation: scrollChevron 1.8s ease-in-out infinite;
+}

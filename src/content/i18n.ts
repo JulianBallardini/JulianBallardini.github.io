@@ -42,6 +42,7 @@ export interface Dictionary {
     projectsCta: string;
     cvCta: string;
     contactCta: string;
+    scrollCue: string;
   };
   filmstrip: {
     kicker: string;
@@ -135,7 +136,8 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       lead: 'Systems Engineering student at UTN Santa Fe, focused on building modern fullstack applications with integrated AI and workflow automation across Next.js, React, Angular, Spring Boot, and Node.js.',
       projectsCta: 'View Projects',
       cvCta: 'Download CV',
-      contactCta: 'Contact'
+      contactCta: 'Contact',
+      scrollCue: 'Scroll'
     },
     filmstrip: {
       kicker: 'PROJECTS · LIVE EVIDENCE',
@@ -272,7 +274,8 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       lead: 'Estudiante de Ingeniería en Sistemas en UTN Santa Fe, enfocado en construir aplicaciones fullstack modernas con integración de IA y automatización de procesos en Next.js, React, Angular, Spring Boot y Node.js.',
       projectsCta: 'Ver proyectos',
       cvCta: 'Descargar CV',
-      contactCta: 'Contacto'
+      contactCta: 'Contacto',
+      scrollCue: 'Deslizá'
     },
     filmstrip: {
       kicker: 'PROYECTOS · EVIDENCIA EN VIVO',
