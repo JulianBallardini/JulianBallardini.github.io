@@ -10,7 +10,7 @@ export const SITE_META = {
   domain: 'https://julian.ballardini.com.ar',
   email: 'ballardini.lucajulian@gmail.com',
   github: 'https://github.com/JulianBallardini',
-  linkedin: 'https://www.linkedin.com/in/luca-juli%C3%A1n-ballardini-175688211/',
+  linkedin: 'https://www.linkedin.com/in/lj-ballardini/',
   instagram: 'https://www.instagram.com/juli_ballardini/',
   cajaIngenierosUrl: 'https://www.cajaingenieria.org',
   cvUrl: {
